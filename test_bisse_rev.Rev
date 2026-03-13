@@ -1,0 +1,22 @@
+seed(1)
+num_states <- 2
+num_taxa <- 20
+root_age <- 1.0
+lambda := [0.4, 0.8]
+mu := [0.05, 0.05]
+Q := fnFreeK([[0,0.1],[0.2,0]], rescaled=FALSE)
+pi <- simplex([1,1])
+phy ~ dnCDBDP(rootAge=root_age,
+              lambda=lambda,
+              mu=mu,
+              Q=Q,
+              pi=pi,
+              rho=1.0,
+              condition="survival",
+              simulateCondition="numTips",
+              exactNumLineages=num_taxa,
+              pruneExtinctLineages=true)
+dat <- phy.getCharData()
+write(phy, filename="/Users/ircmaclab/Desktop/amit/test_bisse_rev.tre")
+writeDelimitedCharacterData(filename="/Users/ircmaclab/Desktop/amit/test_bisse_rev.raw.csv", data=dat, separator=",")
+quit()

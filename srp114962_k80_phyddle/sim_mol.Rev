@@ -1,0 +1,91 @@
+#! /usr/bin/env rb
+
+if (exists("args")) {
+    out_path   = args[1]
+    prefix     = args[2]
+    start_idx  = int(args[3])
+    batch_size = int(args[4])
+} else {
+    out_path   = "./simulate"
+    prefix     = "out"
+    start_idx  = 0
+    batch_size = 10
+}
+
+rep_idx = start_idx:(start_idx+batch_size-1)
+seed(start_idx)
+
+# Reduced-size variant of the official phyddle mol_revbayes example.
+num_char <- 10
+num_states <- 4
+min_taxa <- 10
+max_taxa <- 128
+tree_width <- 128
+
+mu ~ dnLoguniform(0.1,1.0)
+kappa ~ dnGamma(2,2)
+birth ~ dnExp(10)
+
+num_taxa ~ dnUniformInteger(min_taxa, max_taxa)
+root_age <- 1.0
+Q := fnK80(kappa)
+
+for (i in 1:rep_idx.size()) {
+    idx = rep_idx[i]
+
+    tmp_fn = out_path + "/" + prefix + "." + idx
+    phy_fn = tmp_fn + ".tre"
+    dat_fn = tmp_fn + ".dat.nex"
+    lbl_fn = tmp_fn + ".labels.csv"
+
+    num_taxa.redraw()
+    mu.redraw()
+    kappa.redraw()
+    if (num_taxa <= tree_width) {
+        sample_frac <- 1.0
+    } else {
+        sample_frac <- tree_width / num_taxa
+    }
+
+    if (exists("taxa")) { clear(taxa) }
+    for (i in 1:num_taxa) {
+        taxa[i] = taxon("T"+i)
+    }
+
+    phy ~ dnBDP(
+        rootAge=root_age,
+        lambda=birth,
+        mu=0.0,
+        rho=sample_frac,
+        condition="nTaxa",
+        taxa=taxa
+    )
+
+    dat ~ dnPhyloCTMC(
+        tree=phy,
+        Q=Q,
+        branchRates=mu,
+        nSites=num_char,
+        type="Standard"
+    )
+
+    label_str = "mu,kappa,sample_frac\n"
+    label_values = [ mu, kappa, sample_frac ]
+    for (i in 1:label_values.size()) {
+        v = label_values[i]
+        if (i > 1 && i <= 4) {
+            v = log(v, base=10)
+        }
+        if (i != 1) {
+            label_str += ","
+        }
+        label_str += ""+v
+    }
+    label_str += "\n"
+
+    write(phy, filename=phy_fn)
+    writeNexus(data=dat, filename=dat_fn)
+    write(label_str, filename=lbl_fn)
+}
+
+quit()

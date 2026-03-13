@@ -1,0 +1,4 @@
+run_accession	sample_accession	sample_alias	library_strategy	role	notes
+SRR5906253	SAMN07457096	KTN1020	WXS	bulk_pre_treatment_support	use for patient-specific variant panel and pre-treatment reference
+SRR5906250	SAMN07457099	KTN102Blood	WXS	matched_normal_support	use for germline filtering / rooting support
+SRR5906251	SAMN07457098	KTN102OP	WXS	bulk_post_treatment_support	use for patient-specific variant panel and resistant-state reference

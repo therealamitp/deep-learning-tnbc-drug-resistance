@@ -1,0 +1,113 @@
+# PHYDDLE SETTINGS
+job_id	6992fb1
+version	0.2.2
+date = 260311_162624
+command	/Users/ircmaclab/.local/bin/phyddle -c config_empirical.py
+cfg	config_empirical.py
+step	FE
+verbose	True
+make_cfg	__no_value__
+save_proj	__no_value__
+load_proj	__no_value__
+clean_proj	__no_value__
+save_num_sim	10
+save_train_fmt	False
+output_precision	16
+dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle
+prefix	srp114962_resistance_sse
+use_parallel	False
+use_cuda	False
+num_proc	1
+no_emp	False
+no_sim	False
+sim_logging	clean
+start_idx	0
+end_idx	1000
+sim_more	0
+sim_batch_size	1
+encode_all_sim	True
+num_trees	1
+min_num_taxa	20
+max_num_taxa	300
+downsample_taxa	uniform
+rel_extant_age_tol	1e-05
+tree_width	128
+tree_encode	extant
+brlen_encode	height_brlen
+char_encode	integer
+param_est	{'log10_lambda_nonres': 'num', 'log10_lambda_res': 'num', 'log10_q01': 'num', 'log10_q10': 'num'}
+param_data	{'log10_sample_frac': 'num'}
+char_format	csv
+tensor_format	hdf5
+save_phyenc_csv	False
+num_epochs	50
+num_early_stop	3
+trn_batch_size	512
+prop_test	0.05
+prop_val	0.05
+prop_cal	0.2
+cpi_coverage	0.95
+cpi_asymmetric	True
+loss_numerical	mse
+optimizer	adam
+learning_rate	0.001
+activation_func	relu
+log_offset	1.0
+phy_channel_plain	[64, 96, 128]
+phy_channel_stride	[64, 96]
+phy_channel_dilate	[32, 64]
+aux_channel	[128, 64, 32]
+lbl_channel	[128, 64, 32]
+phy_kernel_plain	[3, 5, 7]
+phy_kernel_stride	[7, 9]
+phy_kernel_dilate	[3, 5]
+phy_stride_stride	[3, 6]
+phy_dilate_dilate	[3, 5]
+warn_aux_outlier	0.0001
+warn_lbl_outlier	0.01
+plot_train_color	blue
+plot_test_color	purple
+plot_val_color	red
+plot_label_color	orange
+plot_phy_color	teal
+plot_aux_color	green
+plot_emp_color	black
+plot_num_scatter	50
+plot_min_emp	10
+plot_num_emp	5
+plot_pca_noise	0.0
+emp_prefix	KTN102_first_pass
+num_char	1
+num_states	2
+sim_prefix	srp114962_resistance_sse
+sim_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/simulate
+emp_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/empirical
+fmt_prefix	srp114962_resistance_sse
+fmt_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/format
+trn_prefix	srp114962_resistance_sse
+trn_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/train
+est_prefix	srp114962_resistance_sse
+est_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/estimate
+plt_prefix	srp114962_resistance_sse
+plt_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/plot
+log_prefix	srp114962_resistance_sse
+log_dir	/Users/ircmaclab/Desktop/amit/srp114962_resistance_sse_phyddle/log
+date	260311_162624
+
+# SYSTEM SETTINGS
+operating system	macOS-26.1-arm64-arm-64bit
+machine architecture	arm64
+Python version	3.11.15
+Python packages:
+dendropy	5.0.8
+h5py	3.16.0
+numpy	1.26.4
+pandas	1.5.3
+phyddle	0.2.2
+pydot	4.0.1
+pytz	2026.1.post1
+scipy	1.10.1
+six	1.17.0
+torch	2.10.0
+tqdm	4.67.3
+

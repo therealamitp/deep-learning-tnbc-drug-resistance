@@ -1,0 +1,10 @@
+seed(1)
+num_char <- 1
+taxa[1] = taxon("T1")
+taxa[2] = taxon("T2")
+phy ~ dnBDP(rootAge=1.0, lambda=0.5, mu=0.0, rho=1.0, condition="nTaxa", taxa=taxa)
+Q := fnFreeK([[0,0.2],[0.3,0]], rescaled=FALSE)
+dat ~ dnPhyloCTMC(tree=phy, Q=Q, branchRates=1.0, nSites=num_char, type="Standard")
+writeDelimitedCharacterData(filename="/Users/ircmaclab/Desktop/amit/test_write_csv.dat.csv", data=dat, separator=",")
+write(phy, filename="/Users/ircmaclab/Desktop/amit/test_write_csv.tre")
+quit()
